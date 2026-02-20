@@ -1,0 +1,151 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-3d-first-person-classroom-environment-using-react-three-fiber-where-the-player-can-navigate-through-rooms-and-hallways",
+      "featureTitle": "Create a 3D first-person classroom environment using React Three Fiber where the player can navigate through rooms and hallways",
+      "files": [
+        "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pc-keyboard-controls-for-player-movement-wasd-for-movement-mouse-for-looking-around",
+      "featureTitle": "Implement PC keyboard controls for player movement (WASD for movement, mouse for looking around)",
+      "files": [
+        "frontend/src/components/Game3D/PlayerController.tsx",
+        "frontend/src/hooks/useKeyboardControls.ts",
+        "frontend/src/hooks/useMouseLook.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-fullscreen-toggle-functionality-that-allows-the-game-to-be-played-in-fullscreen-mode",
+      "featureTitle": "Add fullscreen toggle functionality that allows the game to be played in fullscreen mode",
+      "files": [
+        "frontend/src/components/UI/FullscreenButton.tsx",
+        "frontend/src/hooks/useFullscreen.ts",
+        "frontend/src/pages/GamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-interactive-math-problem-system-where-players-must-solve-arithmetic-problems-scattered-throughout-the-classroom",
+      "featureTitle": "Create an interactive math problem system where players must solve arithmetic problems scattered throughout the classroom",
+      "files": [
+        "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+        "frontend/src/components/Game3D/MathProblemMarker.tsx",
+        "frontend/src/components/UI/MathProblemDialog.tsx",
+        "frontend/src/types/mathProblem.ts",
+        "frontend/src/utils/mathProblemGenerator.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-game-progression-system-where-solving-math-problems-correctly-allows-the-player-to-collect-items-and-advance-toward-an-exit-goal",
+      "featureTitle": "Implement a game progression system where solving math problems correctly allows the player to collect items and advance toward an exit goal",
+      "files": [
+        "frontend/src/components/Game3D/ExitDoor.tsx",
+        "frontend/src/components/UI/ProgressHUD.tsx",
+        "frontend/src/components/UI/WinScreen.tsx",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/src/store/gameProgressStore.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-ai-character-that-pursues-the-player-when-they-answer-math-problems-incorrectly-increasing-game-tension",
+      "featureTitle": "Add an AI character that pursues the player when they answer math problems incorrectly, increasing game tension",
+      "files": [
+        "frontend/src/components/Game3D/AICharacter.tsx",
+        "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+        "frontend/src/components/UI/GameOverScreen.tsx",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/src/store/aiCharacterStore.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-retro-educational-visual-theme-with-bold-primary-colors-red-yellow-green-hand-drawn-or-simplified-3d-assets-and-clear-readable-fonts-that-evoke-a-nostalgic-classroom-atmosphere",
+      "featureTitle": "Design a cohesive retro-educational visual theme with bold primary colors (red, yellow, green), hand-drawn or simplified 3D assets, and clear readable fonts that evoke a nostalgic classroom atmosphere",
+      "files": [
+        "frontend/src/components/UI/GameLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

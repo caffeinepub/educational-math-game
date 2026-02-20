@@ -1,0 +1,228 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Create Baldi's Basics-inspired educational math game with fullscreen and PC controls",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a 3D first-person classroom environment using React Three Fiber where the player can navigate through rooms and hallways",
+      "acceptanceCriteria": [
+        "Player can move through a 3D classroom environment",
+        "Environment includes multiple rooms and hallways",
+        "First-person perspective is maintained throughout gameplay"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+          "operation": "create",
+          "description": "Create 3D game classroom environment component using React Three Fiber with multiple rooms, hallways, walls, and floors. Apply the generated textures from frontend/public/assets/generated/floor-texture.dim_512x512.png and frontend/public/assets/generated/wall-texture.dim_1024x512.png as materials on the 3D geometry. Include lighting and first-person camera setup."
+        },
+        {
+          "path": "frontend/src/components/Game3D/FirstPersonCamera.tsx",
+          "operation": "create",
+          "description": "Create first-person camera controller component that maintains player perspective throughout the game. Integrate with player movement and mouse look controls."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "create",
+          "description": "Create main game page that hosts the Canvas component from React Three Fiber and renders the ClassroomEnvironment. Set up the 3D scene container with proper dimensions and styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement PC keyboard controls for player movement (WASD for movement, mouse for looking around)",
+      "acceptanceCriteria": [
+        "WASD keys control forward/backward and left/right movement",
+        "Mouse movement controls camera rotation and looking direction",
+        "Controls are responsive and smooth"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useKeyboardControls.ts",
+          "operation": "create",
+          "description": "Create custom hook to handle WASD keyboard input for player movement. Track key states and provide current movement direction."
+        },
+        {
+          "path": "frontend/src/hooks/useMouseLook.ts",
+          "operation": "create",
+          "description": "Create custom hook to handle mouse movement for camera rotation and looking direction. Capture pointer lock and track mouse delta for smooth camera control."
+        },
+        {
+          "path": "frontend/src/components/Game3D/PlayerController.tsx",
+          "operation": "create",
+          "description": "Create player controller component that integrates keyboard and mouse controls using the useKeyboardControls and useMouseLook hooks. Apply movement physics and update player position in the 3D scene each frame."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add fullscreen toggle functionality that allows the game to be played in fullscreen mode",
+      "acceptanceCriteria": [
+        "User can enter and exit fullscreen mode",
+        "Game remains playable in fullscreen mode",
+        "Fullscreen button or keyboard shortcut is available"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useFullscreen.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage fullscreen API calls for entering and exiting fullscreen mode. Include keyboard shortcut support and state tracking."
+        },
+        {
+          "path": "frontend/src/components/UI/FullscreenButton.tsx",
+          "operation": "create",
+          "description": "Create fullscreen toggle button component using the useFullscreen hook. Display appropriate icon based on current fullscreen state."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Add FullscreenButton component to the GamePage UI overlay, positioned for easy access during gameplay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create an interactive math problem system where players must solve arithmetic problems scattered throughout the classroom",
+      "acceptanceCriteria": [
+        "Math problems appear at designated locations in the classroom",
+        "Players can interact with problems to view and solve them",
+        "System validates answers and provides feedback",
+        "Problems include basic arithmetic (addition, subtraction, multiplication, division)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/types/mathProblem.ts",
+          "operation": "create",
+          "description": "Define TypeScript interfaces for math problems including problem ID, question text, correct answer, operation type, and position in 3D space."
+        },
+        {
+          "path": "frontend/src/utils/mathProblemGenerator.ts",
+          "operation": "create",
+          "description": "Create utility functions to generate random arithmetic problems (addition, subtraction, multiplication, division) with varying difficulty levels."
+        },
+        {
+          "path": "frontend/src/components/Game3D/MathProblemMarker.tsx",
+          "operation": "create",
+          "description": "Create 3D marker component using React Three Fiber that represents a math problem location in the classroom. Use the generated frontend/public/assets/generated/notebook-icon.dim_128x128.png as a texture on a sprite or plane. Include interaction detection when player is nearby."
+        },
+        {
+          "path": "frontend/src/components/UI/MathProblemDialog.tsx",
+          "operation": "create",
+          "description": "Create dialog component that displays math problem, input field for answer, and submit button. Handle answer validation, call backend submitAnswer method with the player ID, problem ID, and correctness, and display feedback to the player."
+        },
+        {
+          "path": "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+          "operation": "modify",
+          "description": "Add multiple MathProblemMarker components at designated positions throughout the classroom rooms and hallways."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement a game progression system where solving math problems correctly allows the player to collect items and advance toward an exit goal",
+      "acceptanceCriteria": [
+        "Players must solve a certain number of problems to win",
+        "Collectible items (like notebooks) track progress",
+        "An exit door becomes accessible after collecting required items",
+        "Game displays win state when player reaches the exit"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/store/gameProgressStore.ts",
+          "operation": "create",
+          "description": "Create Zustand store to manage game progression state including collected items count, problems solved, and win condition. Integrate with backend getGameState method to load and sync player progress."
+        },
+        {
+          "path": "frontend/src/components/UI/ProgressHUD.tsx",
+          "operation": "create",
+          "description": "Create heads-up display component showing collected items count and problems solved, positioned at the top of the screen during gameplay."
+        },
+        {
+          "path": "frontend/src/components/Game3D/ExitDoor.tsx",
+          "operation": "create",
+          "description": "Create 3D exit door component that remains locked until the required number of items are collected. Display visual indication of lock status and handle win condition when player interacts with unlocked door."
+        },
+        {
+          "path": "frontend/src/components/UI/WinScreen.tsx",
+          "operation": "create",
+          "description": "Create win screen component that displays victory message, final score, and option to restart or return to menu. Show when player successfully exits."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Add ProgressHUD and WinScreen components to the GamePage. Wire ExitDoor into ClassroomEnvironment. Handle game state transitions and display win screen when victory condition is met."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add an AI character that pursues the player when they answer math problems incorrectly, increasing game tension",
+      "acceptanceCriteria": [
+        "AI character appears in the 3D environment",
+        "Character moves toward the player's position when triggered by wrong answers",
+        "Player loses if caught by the character",
+        "Character movement is visible and trackable by sound or visual cues"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Game3D/AICharacter.tsx",
+          "operation": "create",
+          "description": "Create 3D AI character component using the generated frontend/public/assets/generated/teacher-character.dim_256x256.png as a texture on a sprite or billboard. Implement pathfinding logic to move toward player position when activated. Include collision detection with player."
+        },
+        {
+          "path": "frontend/src/store/aiCharacterStore.ts",
+          "operation": "create",
+          "description": "Create Zustand store to manage AI character state including active status, position, speed, and triggered state. Activate pursuit mode when player answers incorrectly."
+        },
+        {
+          "path": "frontend/src/components/UI/GameOverScreen.tsx",
+          "operation": "create",
+          "description": "Create game over screen component that displays when player is caught by the AI character, showing options to restart or return to menu."
+        },
+        {
+          "path": "frontend/src/components/Game3D/ClassroomEnvironment.tsx",
+          "operation": "modify",
+          "description": "Add AICharacter component to the classroom scene. Wire character activation to incorrect answer events from MathProblemDialog."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Add GameOverScreen component and handle loss condition when AI character catches the player."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design a cohesive retro-educational visual theme with bold primary colors (red, yellow, green), hand-drawn or simplified 3D assets, and clear readable fonts that evoke a nostalgic classroom atmosphere",
+      "acceptanceCriteria": [
+        "Visual style is consistent across all game elements",
+        "Color palette uses bold, educational-themed colors",
+        "Typography is clear and readable",
+        "Assets have a simplified, retro aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS custom properties for the retro-educational color palette (bold red, yellow, green) and define clear, readable font families that evoke a nostalgic classroom atmosphere. Include styles for game UI overlays."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors matching the retro-educational palette (red, yellow, green) and add font family configurations for clear classroom-style typography."
+        },
+        {
+          "path": "frontend/src/components/UI/GameLayout.tsx",
+          "operation": "create",
+          "description": "Create layout component that applies consistent retro-educational styling to all game UI elements including dialogs, HUD, and screens. Use themed colors and fonts throughout."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "modify",
+          "description": "Wrap game UI components with GameLayout to ensure consistent visual theme across all interface elements."
+        }
+      ]
+    }
+  ]
+}

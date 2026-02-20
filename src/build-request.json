@@ -1,0 +1,171 @@
+{
+  "kind": "build_request",
+  "title": "Create Baldi's Basics-inspired educational math game with fullscreen and PC controls",
+  "projectName": "Math Classroom Adventure",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 3D first-person classroom environment using React Three Fiber where the player can navigate through rooms and hallways",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make a website that is just like baldis basics with the full game in it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player can move through a 3D classroom environment",
+        "Environment includes multiple rooms and hallways",
+        "First-person perspective is maintained throughout gameplay"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement PC keyboard controls for player movement (WASD for movement, mouse for looking around)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "allow full screen with pc controls"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WASD keys control forward/backward and left/right movement",
+        "Mouse movement controls camera rotation and looking direction",
+        "Controls are responsive and smooth"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add fullscreen toggle functionality that allows the game to be played in fullscreen mode",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "allow full screen with pc controls"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter and exit fullscreen mode",
+        "Game remains playable in fullscreen mode",
+        "Fullscreen button or keyboard shortcut is available"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create an interactive math problem system where players must solve arithmetic problems scattered throughout the classroom",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make a website that is just like baldis basics with the full game in it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Math problems appear at designated locations in the classroom",
+        "Players can interact with problems to view and solve them",
+        "System validates answers and provides feedback",
+        "Problems include basic arithmetic (addition, subtraction, multiplication, division)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a game progression system where solving math problems correctly allows the player to collect items and advance toward an exit goal",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make a website that is just like baldis basics with the full game in it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players must solve a certain number of problems to win",
+        "Collectible items (like notebooks) track progress",
+        "An exit door becomes accessible after collecting required items",
+        "Game displays win state when player reaches the exit"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add an AI character that pursues the player when they answer math problems incorrectly, increasing game tension",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "make a website that is just like baldis basics with the full game in it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "AI character appears in the 3D environment",
+        "Character moves toward the player's position when triggered by wrong answers",
+        "Player loses if caught by the character",
+        "Character movement is visible and trackable by sound or visual cues"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Store game state including player progress, collected items, and high scores in the backend",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player progress persists across sessions",
+        "High scores are tracked and retrievable",
+        "Game state can be saved and loaded"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a cohesive retro-educational visual theme with bold primary colors (red, yellow, green), hand-drawn or simplified 3D assets, and clear readable fonts that evoke a nostalgic classroom atmosphere",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual style is consistent across all game elements",
+        "Color palette uses bold, educational-themed colors",
+        "Typography is clear and readable",
+        "Assets have a simplified, retro aesthetic"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use React Three Fiber for 3D rendering",
+    "Must support standard PC keyboard and mouse controls",
+    "Game must run entirely in the browser without external dependencies"
+  ],
+  "nonGoals": [
+    "Mobile or touch controls",
+    "Multiplayer functionality",
+    "Voice acting or complex audio system",
+    "Procedurally generated levels",
+    "Direct reproduction of copyrighted Baldi's Basics assets or characters"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cartoon-style teacher character sprite with stern expression, simplified geometric shapes (teacher-character.dim_256x256.png)",
+      "Retro classroom floor texture with checkered pattern in muted colors (floor-texture.dim_512x512.png)",
+      "Simple notebook icon with ruled lines and spiral binding (notebook-icon.dim_128x128.png)",
+      "Classroom wall texture with educational posters and bulletin boards (wall-texture.dim_1024x512.png)"
+    ],
+    "edits": []
+  }
+}
